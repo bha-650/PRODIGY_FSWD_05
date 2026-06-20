@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Connectify Social</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">Connectify</div>
+
+    <input
+      type="text"
+      id="searchInput"
+      placeholder="Search posts, tags, people..."
+      onkeyup="searchPosts()"
+    />
+
+    <div class="nav-actions">
+      <button onclick="showNotification('Home opened')">🏠</button>
+      <button onclick="showNotification('You have new interactions')">🔔</button>
+      <button onclick="showNotification('Messages coming soon')">💬</button>
+      <button onclick="showNotification('Profile opened')">👤</button>
+    </div>
+  </nav>
+
+  <div class="layout">
+
+    <aside class="left-panel">
+      <div class="profile-card">
+        <img src="https://i.pravatar.cc/160?img=12" />
+        <h3>Bharath Reddy</h3>
+        <p>Full Stack Developer</p>
+
+        <div class="profile-stats">
+          <div><b id="postCount">2</b><span>Posts</span></div>
+          <div><b id="followerCount">1.2K</b><span>Followers</span></div>
+          <div><b>180</b><span>Following</span></div>
+        </div>
+
+        <button onclick="showNotification('Profile updated successfully')">
+          Edit Profile
+        </button>
+      </div>
+
+      <div class="menu-card">
+        <p onclick="showNotification('Feed refreshed')">🏠 Feed</p>
+        <p onclick="showNotification('Explore trending content')">🔥 Explore</p>
+        <p onclick="showNotification('Saved posts opened')">🔖 Saved</p>
+        <p onclick="showNotification('Settings opened')">⚙️ Settings</p>
+      </div>
+    </aside>
+
+    <main class="feed">
+
+      <div class="stories">
+        <div class="story">
+          <img src="https://i.pravatar.cc/100?img=12" />
+          <span>Your Story</span>
+        </div>
+        <div class="story">
+          <img src="https://i.pravatar.cc/100?img=5" />
+          <span>Rahul</span>
+        </div>
+        <div class="story">
+          <img src="https://i.pravatar.cc/100?img=7" />
+          <span>Priya</span>
+        </div>
+        <div class="story">
+          <img src="https://i.pravatar.cc/100?img=9" />
+          <span>Akhil</span>
+        </div>
+      </div>
+
+      <div class="create-post">
+        <div class="create-top">
+          <img src="https://i.pravatar.cc/60?img=12" />
+          <textarea id="postText" placeholder="Share your thoughts..."></textarea>
+        </div>
+
+        <input id="imageUrl" type="text" placeholder="Paste image URL for upload preview" />
+        <input id="postTags" type="text" placeholder="Add tags like #coding #internship" />
+
+        <button onclick="createPost()">Create Post</button>
+      </div>
+
+      <div id="posts"></div>
+
+    </main>
+
+    <aside class="right-panel">
+
+      <div class="notification-card">
+        <h3>Notifications</h3>
+        <div id="notifications">
+          <p>No new notifications</p>
+        </div>
+      </div>
+
+      <div class="suggestions">
+        <h3>Suggested For You</h3>
+
+        <div class="suggest-user">
+          <img src="https://i.pravatar.cc/50?img=15" />
+          <div>
+            <b>Rohit</b>
+            <span>Frontend Developer</span>
+          </div>
+          <button onclick="followUser(this, 'Rohit')">Follow</button>
+        </div>
+
+        <div class="suggest-user">
+          <img src="https://i.pravatar.cc/50?img=21" />
+          <div>
+            <b>Sneha</b>
+            <span>UI Designer</span>
+          </div>
+          <button onclick="followUser(this, 'Sneha')">Follow</button>
+        </div>
+
+        <div class="suggest-user">
+          <img src="https://i.pravatar.cc/50?img=32" />
+          <div>
+            <b>Arjun</b>
+            <span>Backend Developer</span>
+          </div>
+          <button onclick="followUser(this, 'Arjun')">Follow</button>
+        </div>
+      </div>
+
+      <div class="trending">
+        <h3>Trending</h3>
+        <p onclick="filterByTag('#WebDevelopment')">#WebDevelopment</p>
+        <p onclick="filterByTag('#JavaScript')">#JavaScript</p>
+        <p onclick="filterByTag('#Internship')">#Internship</p>
+        <p onclick="filterByTag('#FullStack')">#FullStack</p>
+      </div>
+
+    </aside>
+
+  </div>
+
+  <div id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
